@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星见丘六重奏 · Live2D</title>
+<style>body{margin:0;font-family:system-ui;background:#eef3fb;color:#234}header{padding:14px;text-align:center}
+button{margin:4px;padding:8px 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px #0002;cursor:pointer}
+button.on{background:#38bdf8;color:#fff}#stage{height:78vh}canvas{display:block;margin:auto}</style></head>
+<body><header><h2>星见丘六重奏 · Live2D 🐳</h2><div id="btns"></div>
+<div><button onclick="expr('Smile')">微笑</button><button onclick="expr('Wink')">眨眼</button><button onclick="expr('Surprise')">惊讶</button></div></header>
+<div id="stage"></div>
+<script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+<script>
+const chars=[['Dafeiyu','大肥鱼'],['Qianwen','千问'],['Grok','Grok'],['Gemini','Gemini'],['Claude','Claude'],['Longniang','龙娘']];
+const app=new PIXI.Application({resizeTo:document.getElementById('stage'),transparent:true});
+document.getElementById('stage').appendChild(app.view);
+let model;
+async function load(name,btn){
+ document.querySelectorAll('#btns button').forEach(b=>b.classList.remove('on'));btn&&btn.classList.add('on');
+ if(model){app.stage.removeChild(model);model.destroy();}
+ model=await PIXI.live2d.Live2DModel.from(name+'/'+name+'.model3.json');
+ const s=Math.min(app.screen.width/model.width,app.screen.height/model.height)*0.95;
+ model.scale.set(s);model.x=(app.screen.width-model.width*s)/2;model.y=(app.screen.height-model.height*s)/2;
+ app.stage.addChild(model);model.motion('Idle');
+ app.stage.interactive=true;app.stage.on('pointermove',e=>model.focus(e.data.global.x,e.data.global.y));
+}
+function expr(n){model&&model.expression(n);}
+chars.forEach(([n,zh],i)=>{const b=document.createElement('button');b.textContent=zh;b.onclick=()=>load(n,b);document.getElementById('btns').appendChild(b);if(!i)load(n,b);});
+</script></body></html>

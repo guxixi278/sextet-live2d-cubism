@@ -1,0 +1,16 @@
+大肥鱼空间 · 潮汐来信｜六角色 Cubism 工程
+Dafeiyu 大肥鱼 / Claude / Gemini / Grok / Qianwen 千问 / Longniang 龙娘
+
+每个文件夹提供
+• .cmo3 可编辑工程，建议先在副本上打开并另存。
+• .model3.json 为运行入口。与同目录 .moc3、atlas.png、动作和表情一起保留。
+• Idle.motion3.json 为 8 秒待机循环。Smile、Wink、Surprise 是微笑、眨左眼、惊讶三个预设。
+
+这是由原版单张立绘生成的基础分层绑定。每位角色有 11 个 ArtMesh、10 个参数、968 个网格关键形态。以局部网格控制脸、头发、躯干及五官。侧面网格包含部分衣服，不能像逐缕补画的 PSD 那样任意拆换。没有单独的物理文件，网页使用实时弹簧算法。嘴型由文字节奏驱动。
+ParamAngleX、ParamAngleZ 的范围为 -30 到 30。调整头部朝向与倾斜。
+ParamEyeLOpen、ParamEyeROpen 控制角色自身左右眼，0 关闭，1 睁开。
+ParamEyeBallX、ParamEyeBallY、ParamMouthForm、ParamHairSwing 的范围为 -1 到 1。
+ParamMouthOpenY、ParamBreath 的范围为 0 到 1。
+
+生成与验证
+使用 Umamo 0.6.0 生成和回读两种文件。运行模型为 MOC3 v4，已用 Live2D Cubism Core 5.1.0 逐角色加载，并对每个参数做顶点变化测试。网页用针对本组文件的轻量读取器，包含参数和网格偏移索引。重新导出模型后须重建网页索引，不能只替换 MOC3。尚未在官方 Cubism Editor 中实机打开工程。
